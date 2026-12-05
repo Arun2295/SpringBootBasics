@@ -10,10 +10,16 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+import jakarta.persistence.*;
+import lombok.*;
+
+
 @Data 
 @AllArgsConstructor 
 @NoArgsConstructor 
+@Table(name = "users")
 @Entity
+
 public class UserEntity {
 
     @Id 
@@ -22,6 +28,7 @@ public class UserEntity {
     private String name;
     private String email;
     private String password;
+    private boolean isDeleted = false;
 
     
 

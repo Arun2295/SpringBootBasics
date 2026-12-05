@@ -1,6 +1,7 @@
 package com.example.SpringBasics.Controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -33,6 +34,15 @@ public class UserController {
         return ResponseEntity.ok(users);
     }
 
+    @GetMapping ("/getById/{id}")
+    public ResponseEntity<?> getUSerById(@PathVariable  Integer id){
+        UserEntity user = userService.findByIdAndIsDeletedFalse(id);
+        if(user!=null){
+            return ResponseEntity.ok(user);
+        }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found");
+
+    }
 
     @PostMapping("/create")
     public ResponseEntity<?> createUser(@RequestBody UserEntity userEntity){
@@ -65,6 +75,16 @@ public class UserController {
         }
         userService.deleteUser(id);
         return ResponseEntity.status(HttpStatus.OK).body("User deleted successfully");
+    }
+
+    @PatchMapping("/softDelete/{id}")
+    public ResponseEntity<?> softDeleteUser(@PathVariable  Integer id){
+        UserEntity existingUser = userService.findById(id);
+        if(existingUser == null){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found");
+        }
+        userService.softDeleteUser(id);
+        return ResponseEntity.status(HttpStatus.OK).body("User soft deleted successfully");
     }
 
 }

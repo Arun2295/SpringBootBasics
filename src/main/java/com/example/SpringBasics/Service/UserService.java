@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import com.example.SpringBasics.Entity.UserEntity;
 import com.example.SpringBasics.Repository.UserRepository;
 import java.util.List;
+import java.util.Optional;
 
 @Service 
 public class UserService {
@@ -15,7 +16,12 @@ public class UserService {
     }
 
     public List<UserEntity> getAllUsers() {
-        return userRepository.findAll();
+        List<UserEntity> users = userRepository.findAllAndIsDeletedFalse();
+        return users;
+    }
+
+    public UserEntity findByIdAndIsDeletedFalse(Integer id) {
+        return userRepository.findByIdAndIsDeletedFalse(id).orElse(null);
     }
 
 
@@ -52,6 +58,17 @@ public class UserService {
         if(existingUser != null){
             userRepository.delete(existingUser);
             return existingUser;
+        }
+        return null;
+    }
+
+    //softDelete
+    public UserEntity softDeleteUser(Integer id){
+        Optional<UserEntity> existingUser = userRepository.findById(id);
+        if(existingUser != null){
+            existingUser.get().setDeleted(true);
+            return userRepository.save(existingUser.get());
+
         }
         return null;
     }
