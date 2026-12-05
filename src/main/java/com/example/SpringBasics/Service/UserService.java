@@ -68,7 +68,7 @@ public class UserService {
     public UserEntity softDeleteUser(Integer id){
         Optional<UserEntity> existingUser = userRepository.findById(id);
         if(existingUser.isPresent()){
-            existingUser.get().setIsDeleted(true);
+            existingUser.get().setDeleted(true);
             return userRepository.save(existingUser.get());
 
         }

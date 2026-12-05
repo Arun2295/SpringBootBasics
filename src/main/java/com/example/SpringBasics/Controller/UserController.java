@@ -36,7 +36,7 @@ public class UserController {
 
     @GetMapping ("/getById/{id}")
     public ResponseEntity<?> getUSerById(@PathVariable  Integer id){
-        UserEntity user = userService.findByIdAndIsDeletedFalse(id);
+        UserEntity user = userService.findByIdAndDeletedFalse(id);
         if(user!=null){
             return ResponseEntity.ok(user);
         }
@@ -79,7 +79,7 @@ public class UserController {
 
     @PatchMapping("/softDelete/{id}")
     public ResponseEntity<?> softDeleteUser(@PathVariable  Integer id){
-        UserEntity existingUser = userService.findByIdAndIsDeletedFalse(id);
+        UserEntity existingUser = userService.findByIdAndDeletedFalse(id);
         if(existingUser == null){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found");
         }
