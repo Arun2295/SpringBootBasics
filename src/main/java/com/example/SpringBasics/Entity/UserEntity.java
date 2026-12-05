@@ -15,9 +15,8 @@ import lombok.*;
 
 
 @Data 
-@AllArgsConstructor 
+
 @NoArgsConstructor 
-@Table(name = "users")
 @Entity
 
 public class UserEntity {
