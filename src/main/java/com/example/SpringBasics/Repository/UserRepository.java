@@ -10,10 +10,10 @@ import java.util.List;
 public interface  UserRepository extends JpaRepository<UserEntity, Integer> {
 
     Optional<UserEntity> findByEmail(String email);
-    List<UserEntity> findAllByIsDeletedFalse();
+    List<UserEntity> findAllByDeletedFalse();
 
-    Optional<UserEntity> findByIdAndIsDeletedFalse(Integer id);
-    Optional<UserEntity> findByEmailAndIsDeletedFalse(String email);
+    Optional<UserEntity> findByIdAndDeletedFalse(Integer id);
+    Optional<UserEntity> findByEmailAndDeletedFalse(String email);
 
 
 

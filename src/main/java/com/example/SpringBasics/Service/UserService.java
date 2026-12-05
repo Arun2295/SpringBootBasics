@@ -16,18 +16,19 @@ public class UserService {
     }
 
     public List<UserEntity> getAllUsers() {
-        List<UserEntity> users = userRepository.findAllByIsDeletedFalse();
+        List<UserEntity> users = userRepository.findAllByDeletedFalse();
         return users;
     }
 
-    public UserEntity findByIdAndIsDeletedFalse(Integer id) {
-        return userRepository.findByIdAndIsDeletedFalse(id).orElse(null);
+
+    public UserEntity findByIdAndDeletedFalse(Integer id) {
+        return userRepository.findByIdAndDeletedFalse(id).orElse(null);
     }
 
 
     //save user
     public UserEntity save(UserEntity userEntity) {
-        userEntity.setIsDeleted(false);
+        userEntity.setDeleted(false);
         return userRepository.save(userEntity);
     }
 
@@ -44,7 +45,7 @@ public class UserService {
 
     //Update user details
     public UserEntity updateUser(int id, UserEntity userEntity){
-        UserEntity existingUser = userRepository.findByIdAndIsDeletedFalse(id).orElse(null);
+        UserEntity existingUser = userRepository.findByIdAndDeletedFalse(id).orElse(null);
         if(existingUser != null){
             existingUser.setName(userEntity.getName());
             existingUser.setEmail(userEntity.getEmail());
@@ -55,7 +56,7 @@ public class UserService {
 
     //Delete user by id
     public UserEntity deleteUser(int id){
-        UserEntity existingUser = userRepository.findByIdAndIsDeletedFalse(id).orElse(null);
+        UserEntity existingUser = userRepository.findByIdAndDeletedFalse(id).orElse(null);
         if(existingUser != null){
             userRepository.delete(existingUser);
             return existingUser;
