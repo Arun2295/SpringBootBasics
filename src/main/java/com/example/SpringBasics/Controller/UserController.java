@@ -79,7 +79,7 @@ public class UserController {
 
     @PatchMapping("/softDelete/{id}")
     public ResponseEntity<?> softDeleteUser(@PathVariable  Integer id){
-        UserEntity existingUser = userService.findById(id);
+        UserEntity existingUser = userService.findByIdAndIsDeletedFalse(id);
         if(existingUser == null){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found");
         }

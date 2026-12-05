@@ -3,7 +3,7 @@ spring:
     name: SpringBasics
 
   datasource:
-    url: jdbc:mysql://localhost:3306/college
+    url: jdbc:mysql://localhost:3306
     username: root
     password: "@Sambyal2295"
 
